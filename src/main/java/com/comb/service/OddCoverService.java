@@ -209,7 +209,9 @@ public class OddCoverService {
         boolean canAdd = false;
         for (int i = 0; i < bicliqueCollection.getBicliqueCollection().size(); i++) {
             if (i != index
-                    && canAddVertexToBicliqueCollectionHelper(bicliqueCollection, vertex, i, addToLeft, edgeCount)) {
+                    && (canAddVertexToBicliqueCollectionHelper(bicliqueCollection, vertex, i, addToLeft, edgeCount)
+                            || canAddVertexToBicliqueCollectionHelper(bicliqueCollection, vertex, i, !addToLeft,
+                                    edgeCount))) {
                 canAdd = true;
                 break;
             }
