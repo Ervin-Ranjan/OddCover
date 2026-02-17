@@ -83,24 +83,4 @@ public class TreeSetBiclique extends AbstractBiclique {
         orderedBiclique.setRight(right.stream().collect(Collectors.toCollection(TreeSet::new)));
         return orderedBiclique;
     }
-
-    public TreeSet<Integer> getPartition(boolean left) {
-        return left ? getLeftPartition() : getRightPartition();
-    }
-
-    public void addVertex(int v, boolean addToLeft) {
-        if (addToLeft) {
-            addVertexLeft(v);
-        } else {
-            addVertexRight(v);
-        }
-    }
-
-    public void removeVertex(int v, boolean removeFromLeft) {
-        if (removeFromLeft) {
-            removeVertexLeft(v);
-        } else {
-            removeVertexRight(v);
-        }
-    }
 }

@@ -2,6 +2,7 @@ package com.comb.data;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
@@ -19,12 +20,6 @@ public abstract class AbstractBiclique implements Comparable<AbstractBiclique> {
     public abstract TreeSet<Integer> getLeftPartition();
 
     public abstract TreeSet<Integer> getRightPartition();
-
-    public abstract TreeSet<Integer> getPartition(boolean left);
-
-    public abstract void addVertex(int v, boolean addToLeft);
-
-    public abstract void removeVertex(int v, boolean removeFromLeft);
 
     public abstract AbstractBiclique getOrderedBiclique();
 

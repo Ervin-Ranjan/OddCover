@@ -51,7 +51,7 @@ public class MyApplication {
                 bicliqueCollection.addBiclique(biclique);
             }
             oddCoverService
-                    .extendOddCoverWithDepth(List.of(bicliqueCollection), numVertices);
+                    .extendOddCoverWithDepth(List.of(bicliqueCollection), numVertices + 1);
         };
     }
 }
