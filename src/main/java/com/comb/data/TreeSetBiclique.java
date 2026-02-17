@@ -68,13 +68,16 @@ public class TreeSetBiclique extends AbstractBiclique {
     public AbstractBiclique getOrderedBiclique() {
         List<Integer> left = getLeftPartition().stream().collect(Collectors.toList());
         List<Integer> right = getRightPartition().stream().collect(Collectors.toList());
-        if (left.size() < right.size()) {
+        Collections.sort(left);
+        Collections.sort(right);
+        boolean shouldSwap = left.size() > right.size()
+                || (left.size() == right.size() && !left.isEmpty() && !right.isEmpty()
+                        && left.get(0) > right.get(0));
+        if (shouldSwap) {
             List<Integer> temp = left;
             left = right;
             right = temp;
         }
-        Collections.sort(left);
-        Collections.sort(right);
         TreeSetBiclique orderedBiclique = new TreeSetBiclique();
         orderedBiclique.setLeft(left.stream().collect(Collectors.toCollection(TreeSet::new)));
         orderedBiclique.setRight(right.stream().collect(Collectors.toCollection(TreeSet::new)));

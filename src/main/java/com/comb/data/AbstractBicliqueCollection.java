@@ -23,9 +23,7 @@ public abstract class AbstractBicliqueCollection {
 
     @Override
     public int hashCode() {
-        return getOrderedBicliqueCollection().getBicliqueCollection().stream()
-                .mapToInt(AbstractBiclique::hashCode)
-                .hashCode();
+        return getOrderedBicliqueCollection().getBicliqueCollection().hashCode();
     }
 
     @Override
@@ -41,6 +39,12 @@ public abstract class AbstractBicliqueCollection {
 
     @Override
     public String toString() {
-        return "BicliqueCollection: " + getBicliqueCollection();
+        StringBuilder sb = new StringBuilder();
+        sb.append("Biclique Collection\n");
+        for (AbstractBiclique biclique : bicliqueCollection) {
+            sb.append("Left: ").append(biclique.getLeftPartition()).append(", Right: ")
+                    .append(biclique.getRightPartition()).append("\n");
+        }
+        return sb.toString();
     }
 }

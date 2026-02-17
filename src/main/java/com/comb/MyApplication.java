@@ -1,6 +1,8 @@
 package com.comb;
 
+import java.util.List;
 import java.util.Scanner;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -28,6 +30,8 @@ public class MyApplication {
     CommandLineRunner run() {
         return args -> {
             Scanner scanner = new Scanner(System.in);
+            System.out.println("Enter the number of vertices in the complete graph:");
+            int numVertices = scanner.nextInt();
             System.out.println("Enter the number of bicliques:");
             AbstractBicliqueCollection bicliqueCollection = new ArrayListBicliqueCollection();
             int numOfBicliques = scanner.nextInt();
@@ -46,8 +50,8 @@ public class MyApplication {
                 }
                 bicliqueCollection.addBiclique(biclique);
             }
-            scanner.close();
-            oddCoverService.extendOddCover(bicliqueCollection);
+            oddCoverService
+                    .extendOddCoverWithDepth(List.of(bicliqueCollection), numVertices + 1);
         };
     }
 }

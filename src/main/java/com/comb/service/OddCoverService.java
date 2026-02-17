@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -56,20 +57,41 @@ public class OddCoverService {
         return nextVertex;
     }
 
-    public void extendOddCover(AbstractBicliqueCollection bicliqueCollection) {
+    private Set<AbstractBicliqueCollection> extendOddCover(AbstractBicliqueCollection bicliqueCollection) {
         int nextVertex = getNextVertex(bicliqueCollection);
         Set<AbstractBicliqueCollection> results = new HashSet<>();
         extendOddCoverHelper(bicliqueCollection, nextVertex, results);
         results.remove(bicliqueCollection);
-        logger.info("Extended odd covers: " + results);
+        return results;
+    }
+
+    public Set<AbstractBicliqueCollection> extendOddCoverWithDepth(List<AbstractBicliqueCollection> bicliqueCollections,
+            int depth) {
+        Set<AbstractBicliqueCollection> currentLevel = new HashSet<>(bicliqueCollections);
+        for (int i = 0; i < depth; i++) {
+            logger.info("Extending odd covers at depth " + (i + 1) + ", current level size: " + currentLevel.size());
+            logger.info("Current level odd covers:");
+            for (AbstractBicliqueCollection cover : currentLevel) {
+                logger.info(cover.toString());
+            }
+            Set<AbstractBicliqueCollection> nextLevel = new HashSet<>();
+            for (AbstractBicliqueCollection bicliqueCollection : currentLevel) {
+                nextLevel.addAll(extendOddCover(bicliqueCollection));
+            }
+            nextLevel = nextLevel.stream().filter(this::isOddCover).collect(Collectors.toSet());
+            currentLevel = nextLevel;
+        }
+        logger.info("Finished extending odd covers to depth " + depth + ", final level size: " + currentLevel.size());
+        logger.info("Current level odd covers:");
+        for (AbstractBicliqueCollection cover : currentLevel) {
+            logger.info(cover.toString());
+        }
+        return currentLevel;
     }
 
     // backtracking helper function to extend the odd cover
     private void extendOddCoverHelper(AbstractBicliqueCollection bicliqueCollection, int nextVertex,
             Set<AbstractBicliqueCollection> results) {
-        if (!isOddCover(bicliqueCollection)) {
-            return;
-        }
         results.add(bicliqueCollection.copy());
         for (AbstractBiclique biclique : bicliqueCollection.getBicliqueCollection()) {
             if (biclique.canAddVertex(nextVertex)) {

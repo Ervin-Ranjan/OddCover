@@ -3,6 +3,7 @@ package com.comb.data;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 public abstract class AbstractBiclique implements Comparable<AbstractBiclique> {
@@ -16,9 +17,9 @@ public abstract class AbstractBiclique implements Comparable<AbstractBiclique> {
 
     public abstract void removeVertexRight(int v);
 
-    public abstract Set<Integer> getLeftPartition();
+    public abstract TreeSet<Integer> getLeftPartition();
 
-    public abstract Set<Integer> getRightPartition();
+    public abstract TreeSet<Integer> getRightPartition();
 
     public abstract AbstractBiclique getOrderedBiclique();
 
@@ -28,13 +29,16 @@ public abstract class AbstractBiclique implements Comparable<AbstractBiclique> {
     public int hashCode() {
         List<Integer> left = getLeftPartition().stream().collect(Collectors.toList());
         List<Integer> right = getRightPartition().stream().collect(Collectors.toList());
-        if (left.size() < right.size()) {
+        Collections.sort(left);
+        Collections.sort(right);
+        boolean shouldSwap = left.size() > right.size()
+                || (left.size() == right.size() && !left.isEmpty() && !right.isEmpty()
+                        && left.get(0) > right.get(0));
+        if (shouldSwap) {
             List<Integer> temp = left;
             left = right;
             right = temp;
         }
-        Collections.sort(left);
-        Collections.sort(right);
         left.add(0, left.size());
         right.add(0, right.size());
         left.addAll(right);
@@ -83,6 +87,7 @@ public abstract class AbstractBiclique implements Comparable<AbstractBiclique> {
 
     @Override
     public String toString() {
-        return "Left: " + getLeftPartition() + ", Right: " + getRightPartition();
+        AbstractBiclique ordered = getOrderedBiclique();
+        return "Left: " + ordered.getLeftPartition() + ", Right: " + ordered.getRightPartition();
     }
 }
